@@ -14,7 +14,7 @@ Baut aus einer Website (Variante 1) oder aus eigenen HTML/CSS/JS-Dateien
    - **package_name**: leer lassen = automatisch
    - **anzeige**: `standalone` (Statusleiste sichtbar) oder `immersive` (Vollbild)
    - **farbe**: `#RRGGBB`, z. B. `#3C507D`
-   - **icon**: optional, Pfad zu einem PNG/JPG im Repo, z. B. `icons/logo.png`
+   - **icon**: optional, Icon aus dem Repository `wvw-icons`, z. B. `icons/logo.png`
    - **release**: an = APK unter **Releases** direkt herunterladbar
 3. Nach ca. 3–6 Minuten (erster Lauf etwas länger) ist der Build grün.
    APK unter **Releases** (direkt als .apk) oder im Build unter **Artifacts** (als .zip).
@@ -26,6 +26,25 @@ Startseite. Die Seite läuft offline unter
 `https://appassets.androidplatform.net/assets/www/`. Externe Links öffnen im
 Browser, Aufrufe an eigene APIs per `fetch()` funktionieren (die API muss
 dafür CORS erlauben).
+
+## Icons (Repository wvw-icons)
+
+Icons liegen nicht hier, sondern im eigenen Repository `wvw-icons`. Neue
+Icons dort per **Add file → Upload files** hochladen. Der Build holt sich das
+gewählte Icon automatisch.
+
+`wvw-icons` ist privat. Damit der Build darauf zugreifen darf, eine der
+beiden Möglichkeiten wählen:
+
+- **Einfach:** `wvw-icons` öffentlich stellen (dort **Settings → Danger Zone →
+  Change visibility**). Dann ist nichts weiter nötig.
+- **Privat lassen:** Auf GitHub unter **Settings (des Kontos) → Developer
+  settings → Personal access tokens → Fine-grained tokens** einen Token
+  erstellen: Zugriff nur auf `wvw-icons`, Berechtigung **Contents: Read-only**.
+  Den Token hier im Repository unter **Settings → Secrets and variables →
+  Actions** als Secret `ICONS_TOKEN` speichern.
+
+Ohne Icon (Feld leer) wird `wvw-icons` gar nicht gebraucht.
 
 ## Optional: fester Signaturschlüssel (für Updates)
 
@@ -49,6 +68,7 @@ android/                          Android-Template mit {{PLATZHALTERN}}
 tools/generate.php                Füllt das Template (prüft alle Eingaben)
 tools/lib/                        Generator/Validator aus dem PHP-Projekt
 web/                              Inhalte für Variante 2
+(Icons: eigenes Repository wvw-icons)
 ```
 
 Hinweis: Bei einem öffentlichen Repository sind Releases öffentlich.

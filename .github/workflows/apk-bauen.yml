@@ -31,7 +31,7 @@ on:
         type: string
         default: "#3C507D"
       icon:
-        description: "Optional: Pfad zu PNG/JPG im Repo, z. B. icons/logo.png"
+        description: "Optional: Icon aus dem Repository wvw-icons, z. B. icons/logo.png"
         type: string
         required: false
       release:
@@ -49,6 +49,25 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      # Icons liegen im eigenen Repository wvw-icons und werden nur geholt,
+      # wenn ein Icon gewaehlt wurde. Ist wvw-icons privat, braucht es ein
+      # Secret ICONS_TOKEN (siehe README), sonst reicht der Standard-Zugang.
+      - name: Icons holen (wvw-icons)
+        id: icons
+        if: ${{ inputs.icon != '' }}
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/wvw-icons
+          path: icons
+          token: ${{ secrets.ICONS_TOKEN || github.token }}
+
+      - name: Icons-Zugriff pruefen
+        if: ${{ steps.icons.outcome == 'failure' }}
+        run: |
+          echo "::error::Kein Zugriff auf das Repository wvw-icons. Entweder wvw-icons oeffentlich stellen oder ein Secret ICONS_TOKEN anlegen (siehe README). Alternativ das Icon-Feld leer lassen."
+          exit 1
 
       - uses: shivammathur/setup-php@v2
         with:

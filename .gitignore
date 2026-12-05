@@ -6,3 +6,6 @@
 Thumbs.db
 .idea/
 .vscode/
+
+# Icons liegen im Repository wvw-icons
+icons/
